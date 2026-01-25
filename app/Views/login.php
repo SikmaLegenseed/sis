@@ -5,7 +5,7 @@
 </head>
 <body>
     <h2>Login</h2>
-    <form method="POST" action="/sis/controllers/AuthController.php?action=login">
+    <form method="POST" action="../Controllers/AuthController.php?action=login">
         <label>Username:</label><br>
         <input type="text" name="username" required><br><br>
 
