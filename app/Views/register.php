@@ -5,7 +5,7 @@
 </head>
 <body>
     <h2>Register</h2>
-    <form method="POST" action="../Controllers/AuthController.php?action=register">
+    <form method="POST" action="/sis/public/AuthController/register">
         <label>Username:</label><br>
         <input type="text" name="username" required><br><br>
 
