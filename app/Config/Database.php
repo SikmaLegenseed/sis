@@ -1,23 +1,30 @@
 <?php
 class Database {
-    private $host = "localhost";
-    private $db_name = "db_sis";   // sesuaikan dengan nama database kamu
-    private $username = "root";    // default Laragon
-    private $password = "";        // default Laragon kosong
-    public $conn;
+    private static $instance = null;
+    private $conn;
 
-    public function getConnection() {
-        $this->conn = null;
-        try {
-            $this->conn = new PDO(
-                "mysql:host=" . $this->host . ";dbname=" . $this->db_name,
-                $this->username,
-                $this->password
-            );
-            $this->conn->exec("set names utf8");
-        } catch (PDOException $exception) {
-            echo "❌ Koneksi gagal: " . $exception->getMessage();
+    private $host = "localhost";
+    private $db   = "db_sis";
+    private $user = "root";
+    private $pass = "";
+
+    private function __construct() {
+        $this->conn = new mysqli(
+            $this->host,
+            $this->user,
+            $this->pass,
+            $this->db
+        );
+
+        if ($this->conn->connect_error) {
+            die("Database Error: " . $this->conn->connect_error);
         }
-        return $this->conn;
+    }
+
+    public static function connect() {
+        if (self::$instance == null) {
+            self::$instance = new Database();
+        }
+        return self::$instance->conn;
     }
 }
