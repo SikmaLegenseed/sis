@@ -1,11 +1,11 @@
 <?php
 require_once __DIR__ . '/../Config/Database.php';
 
-class Model {
+class Model extends Database {
     protected $db;
 
     public function __construct() {
-        $database = new Database();
-        $this->db = $database->connect();
+        parent::__construct();
+        $this->db = $this->conn;
     }
 }

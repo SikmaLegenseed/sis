@@ -1,19 +1,23 @@
 <?php
-require_once __DIR__ . '/../app/Controllers/AuthController.php';
+require_once dirname(__DIR__) . '/app/init.php';
 
-$path = $_GET['url'] ?? '';
+$url = $_GET['url'] ?? '';
+$method = $_SERVER['REQUEST_METHOD'];
 
-$auth = new AuthController();
-
-switch ($path) {
+switch ($url) {
     case 'login':
-        $auth->login();
+        (new AuthController())->login();
         break;
 
     case 'logout':
-        $auth->logout();
+        (new AuthController())->logout();
         break;
 
     default:
-        echo "API SIS Backend";
+        header('Content-Type: application/json');
+        http_response_code(404);
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Endpoint tidak ditemukan'
+        ]);
 }
