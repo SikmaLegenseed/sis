@@ -20,4 +20,25 @@ switch ($url) {
             'status' => 'error',
             'message' => 'Endpoint tidak ditemukan'
         ]);
+        break;
+    case 'siswa':
+    (new SiswaController())->index();
+    break;
+
+    case 'siswa/store':
+        (new SiswaController())->store();
+        break;
+
+    case 'siswa/show':
+        (new SiswaController())->show();
+        break;
+
+    case 'siswa/update':
+        (new SiswaController())->update();
+        break;
+
+    case 'siswa/delete':
+        (new SiswaController())->delete();
+        break;
+
 }

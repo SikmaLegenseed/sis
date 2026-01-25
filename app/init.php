@@ -1,8 +1,8 @@
 <?php
 require_once 'Config/Database.php';
-require_once 'Core/App.php';
-require_once 'Core/Controller.php';
-require_once 'Core/Model.php';
+require_once 'Core/models/app.php';
+require_once 'Core/models/Controller.php';
+require_once 'Core/models/Model.php';
 
 spl_autoload_register(function ($class) {
     $paths = [
