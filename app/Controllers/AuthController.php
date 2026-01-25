@@ -1,36 +1,62 @@
 <?php
-require_once __DIR__ . '/../Models/User.php';
+require_once __DIR__ . '/../Models/Users.php';
 
 class AuthController {
-    private $user;
-
-    public function __construct() {
-        session_start();
-        $this->user = new User();
-    }
 
     public function login() {
-        $username = $_POST['username'] ?? '';
-        $password = $_POST['password'] ?? '';
+        header('Content-Type: application/json');
 
-        $data = $this->user->findByUsername($username);
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Method not allowed'
+            ]);
+            return;
+        }
 
-        if (!$data || !password_verify($password, $data['password'])) {
+        session_start();
+
+        $input = json_decode(file_get_contents("php://input"), true);
+
+        $username = $input['username'] ?? '';
+        $password = $input['password'] ?? '';
+
+        $userModel = new Users();
+        $user = $userModel->findByUsername($username);
+
+        if (!$user || !password_verify($password, $user['password'])) {
             http_response_code(401);
-            echo "Login gagal";
+            echo json_encode([
+                'status' => 'error',
+                'message' => 'Username atau password salah'
+            ]);
             return;
         }
 
         $_SESSION['user'] = [
-            'id'   => $data['id_user'],
-            'role' => $data['role']
+            'id_user' => $user['id_user'],
+            'role' => $user['role']
         ];
 
-        echo "Login berhasil sebagai " . $data['role'];
+        echo json_encode([
+            'status' => 'success',
+            'message' => 'Login berhasil',
+            'data' => [
+                'id_user' => $user['id_user'],
+                'role' => $user['role']
+            ]
+        ]);
     }
 
     public function logout() {
+        header('Content-Type: application/json');
+        session_start();
         session_destroy();
-        echo "Logout berhasil";
+
+        echo json_encode([
+            'status' => 'success',
+            'message' => 'Logout berhasil'
+        ]);
     }
 }
