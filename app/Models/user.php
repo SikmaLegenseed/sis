@@ -2,8 +2,7 @@
 // app/Models/User.php
 
 class User extends Model {
-
-    // Mencari user berdasarkan username (untuk Login)
+    // Mencari user berdasarkan username
     public function findByUsername($username) {
         $stmt = $this->db->prepare("SELECT * FROM user WHERE username = :username LIMIT 1");
         $stmt->bindParam(":username", $username);

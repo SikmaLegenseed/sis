@@ -53,13 +53,9 @@ class AuthController extends Controller {
         ]);
     }
 
-    // Tambahkan fungsi ini di dalam class AuthController
-
     public function register() {
-        // 1. Jika form di-submit (Method POST)
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
-            // Tangkap data dari form HTML (menggunakan $_POST)
             $username = $_POST['username'] ?? '';
             $password = $_POST['password'] ?? '';
             $role = $_POST['role'] ?? 'user';
@@ -72,8 +68,6 @@ class AuthController extends Controller {
 
             // Panggil Model User
             $userModel = $this->model('User');
-
-            // Simpan ke database (fungsi create ini otomatis mengenkripsi password)
             if ($userModel->create($username, $password, $role)) {
                 // Jika berhasil, arahkan ke halaman login
                 echo "<script>
@@ -84,7 +78,6 @@ class AuthController extends Controller {
                 echo "Gagal menyimpan data ke database.";
             }
         } 
-        // 2. Jika hanya membuka halaman biasa (Method GET)
         else {
             // Tampilkan halaman HTML register
             $this->view('auth/register');
